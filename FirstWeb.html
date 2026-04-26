@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Greenhouse Dashboard</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            text-align: center;
+        }
+        h1{
+            background: #2e7d32;
+            color: white;
+            padding: 15px;
+        }
+        .card{
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        .value{
+            font-size: 30px;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌿 Greenhouse Monitoring System</h1>
+
+<div class="card">
+    <h2>Temperature</h2>
+    <div class="value" id="temp">-- °C</div>
+</div>
+
+<div class="card">
+    <h2>Humidity</h2>
+    <div class="value" id="hum">-- %</div>
+</div>
+
+<div class="card">
+    <h2>Soil Moisture</h2>
+    <div class="value" id="soil">--</div>
+</div>
+
+<script>
+    // SAMPLE DATA (Later this will come from ESP32)
+    function updateData(){
+        document.getElementById("temp").innerHTML = (25 + Math.random()*5).toFixed(1) + " °C";
+        document.getElementById("hum").innerHTML = (60 + Math.random()*10).toFixed(1) + " %";
+        document.getElementById("soil").innerHTML = Math.floor(Math.random()*100);
+    }
+
+    setInterval(updateData, 200);
+</script>
+
+</body>
+</html>
